@@ -42,5 +42,9 @@
     "peerDependencies": {
         "n8n-workflow": "*"
     },
-    "homepage": "https://ai.google.dev/gemini-api/docs"
+    "homepage": "https://ai.google.dev/gemini-api/docs",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/iregskills-lab/testing-n8n.git"
+    }
 }
