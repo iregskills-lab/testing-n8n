@@ -1,6 +1,6 @@
 {
     "name": "n8n-nodes-sheets-ai",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "description": "Custom n8n node for generating AI responses using Google Gemini API",
     "license": "MIT",
     "keywords": [
@@ -8,7 +8,7 @@
     ],
     "author": {
         "name": "iregmember5",
-        "email": "iregmember5@gmail.com"
+        "email": "iregskills@gmail.com"
     },
     "scripts": {
         "build": "n8n-node build",
