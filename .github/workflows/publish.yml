@@ -36,6 +36,6 @@ jobs:
             throw new Error('Set package.json repository.url to the GitHub repository publishing this package.');
           }
           JS
-      - run: npm publish --access public --provenance
+      - run: npm publish --access public --provenance --ignore-scripts
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
