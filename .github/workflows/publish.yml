@@ -1,0 +1,41 @@
+name: Publish
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+      - '*.*.*'
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+      - name: Verify package metadata
+        run: |
+          node <<'JS'
+          const pkg = require('./package.json');
+          const tagVersion = process.env.GITHUB_REF_NAME.replace(/^v/, '');
+          if (tagVersion !== pkg.version) {
+            throw new Error('The release tag must match the package version.');
+          }
+          const repo = pkg.repository?.url?.replace(/^git\+/, '').replace(/\.git$/, '');
+          const expected = process.env.GITHUB_SERVER_URL + '/' + process.env.GITHUB_REPOSITORY;
+          if (repo !== expected) {
+            throw new Error('Set package.json repository.url to the GitHub repository publishing this package.');
+          }
+          JS
+      - run: npm publish --access public --provenance
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
